@@ -1,0 +1,352 @@
+.birthday-card {
+  width: min(1000px, 95vw);
+  min-height: min(700px, 90vh);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.3),
+    0 0 100px rgba(255, 209, 102, 0.2);
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.05) 100%);
+  padding: 24px;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.birthday-card:hover {
+  transform: scale(1.01);
+}
+
+.card-content {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  width: 100%;
+  align-items: center;
+}
+
+.photo-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.photo-frame {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 60px rgba(255, 209, 102, 0.4);
+  transition: all 0.3s ease;
+}
+
+.photo-frame:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.4),
+    0 0 80px rgba(255, 209, 102, 0.6);
+}
+/* Add these styles to your existing BirthdayCard.css */
+
+.photo-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  color: white;
+  font-size: 14px;
+  text-align: center;
+}
+
+.loading-spinner {
+  font-size: 24px;
+  animation: spin 2s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.friend-photo {
+  transition: opacity 0.5s ease-in-out;
+  opacity: 0;
+}
+
+.friend-photo.loaded {
+  opacity: 1;
+}
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Make sure the photo frame has proper dimensions */
+.photo-frame {
+  width: 250px;
+  height: 250px;
+  margin: 0 auto;
+}
+
+.friend-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.friend-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  box-shadow: inset 0 0 60px rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+}
+
+.greeting-section {
+  padding: 20px;
+}
+
+.title {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin: 0 0 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #ffd166, #ff6b6b, #ff8fab, #7bdff6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 209, 102, 0.3)); }
+  50% { filter: drop-shadow(0 0 30px rgba(255, 209, 102, 0.6)); }
+}
+
+.emoji {
+  font-size: 1.2em;
+}
+
+.sparkle {
+  font-size: 0.8em;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.7; transform: scale(1.2) rotate(180deg); }
+}
+
+.name-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.friend-name {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffd166, #ff9f1c, #ff6b6b, #ff8fab);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: namePulse 2s ease-in-out infinite;
+}
+
+@keyframes namePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.badge {
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.3), rgba(255, 209, 102, 0.3));
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  animation: badgeFloat 3s ease-in-out infinite;
+}
+
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.message-container {
+  min-height: 80px;
+  margin: 20px 0;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.message {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.6;
+  margin: 0;
+  font-style: italic;
+}
+
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.3em;
+  background: #ff6b6b;
+  margin-left: 4px;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.control-btn {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.2), 
+    rgba(255, 255, 255, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 14px 24px;
+  border-radius: 16px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  font-size: 1rem;
+  min-width: 140px;
+}
+
+.control-btn:hover {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.25), 
+    rgba(255, 255, 255, 0.15));
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn:active {
+  transform: translateY(-1px);
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  margin-top: 20px;
+  animation: hintPulse 2s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.confetti-canvas {
+  border-radius: 24px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .birthday-card {
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .card-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .photo-frame {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+  }
+
+  .title {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .name-container {
+    justify-content: center;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .control-btn {
+    width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .photo-frame {
+    width: 150px;
+    height: 150px;
+  }
+
+  .message-container {
+    padding: 15px;
+  }
+
+  .message {
+    font-size: 1.1rem;
+  }
+}

@@ -1,0 +1,47 @@
+.balloons-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.balloon {
+  position: absolute;
+  border-radius: 50% 50% 45% 45%;
+  transform-origin: center bottom;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  opacity: 0.9;
+  animation: floatUp 12s ease-in-out infinite;
+}
+
+.balloon::after {
+  content: '';
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent);
+}
+
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  33% { transform: translateY(-100px) rotate(5deg); }
+  66% { transform: translateY(-200px) rotate(-3deg); }
+}
+
+@media (max-width: 768px) {
+  .balloon {
+    animation-duration: 15s;
+  }
+}
+
+@media (max-width: 480px) {
+  .balloon {
+    animation-duration: 18s;
+  }
+}

@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at 20% 20%, rgba(244, 138, 225, 0.627), transparent 25%),
+              radial-gradient(circle at 80% 80%, rgba(244, 138, 225, 0.627), transparent 30%),
+              radial-gradient(circle at 40% 40%, rgba(244, 138, 225, 0.627), transparent 35%),
+              linear-gradient(135deg, #375e9c25, #4f72c2);
+  color: white;
+  overflow-x: hidden;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Selection colors */
+::selection {
+  background: rgba(255, 209, 102, 0.3);
+}
+
+::-moz-selection {
+  background: rgba(255, 209, 102, 0.3);
+}
+
+/* Flowers Styles */
+.flower {
+  position: absolute;
+}
+
+/* Rose */
+.rose .petals .petal {
+  position: absolute;
+  width: 20px;
+  height: 30px;
+  background: linear-gradient(45deg, #ff6b6b, #ff8fab);
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+.rose .petal.p1 { transform: rotate(0deg) translateY(-15px); }
+.rose .petal.p2 { transform: rotate(90deg) translateY(-15px); }
+.rose .petal.p3 { transform: rotate(180deg) translateY(-15px); }
+.rose .petal.p4 { transform: rotate(270deg) translateY(-15px); }
+
+.rose .center {
+  width: 12px;
+  height: 12px;
+  background: #ffd166;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.rose .stem {
+  width: 3px;
+  height: 40px;
+  background: linear-gradient(180deg, #2d5a27, #3a7a34);
+  position: absolute;
+  top: 30px;
+}
+
+.rose .leaf {
+  width: 8px;
+  height: 12px;
+  background: #3a7a34;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.rose .leaf.l1 {
+  top: 45px;
+  left: -5px;
+  transform: rotate(-30deg);
+}
+
+.rose .leaf.l2 {
+  top: 55px;
+  right: -5px;
+  transform: rotate(30deg);
+}
+
+/* Ice Cream Styles */
+.cone {
+  position: relative;
+}
+
+.scoop {
+  width: 40px;
+  height: 35px;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.scoop.s1 {
+  top: -35px;
+  z-index: 2;
+}
+
+.scoop.s2 {
+  top: -20px;
+  z-index: 1;
+  transform: scale(0.9);
+}
+
+.cone-bottom {
+  width: 30px;
+  height: 40px;
+  background: linear-gradient(45deg, #8B4513, #D2691E);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Add more detailed styles for other flowers and ice cream... */
